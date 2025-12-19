@@ -1,0 +1,23 @@
+{
+  "name": "ia-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Ia project - Digital content marketplace",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["fastify", "api", "marketplace"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "fastify": "^4.26.0",
+    "@fastify/jwt": "^10.0.0",
+    "@fastify/cors": "^8.5.0",
+    "@fastify/sensible": "^5.5.0",
+    "pg": "^8.11.3",
+    "bcryptjs": "^2.4.3",
+    "axios": "^1.6.5",
+    "dotenv": "^16.3.1"
+  }
+}
