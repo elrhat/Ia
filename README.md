@@ -230,16 +230,18 @@ In Android Studio:
 
 ⚠️ **This is a scaffold/starter project. Before deploying to production:**
 
-1. **Rate Limiting**: Add rate limiting middleware (e.g., `@fastify/rate-limit`)
-2. **Input Validation**: Add request validation schemas (e.g., `@fastify/schema`)
-3. **CORS Configuration**: Restrict CORS origins to your frontend domains
-4. **Environment Variables**: Never commit `.env` files; use secure secrets management
-5. **Database SSL**: Enable `DB_SSL=true` for production PostgreSQL connections
-6. **Refresh Tokens**: Implement refresh token rotation for better session management
-7. **API Keys Rotation**: Regularly rotate Coinbase API keys and webhook secrets
-8. **Monitoring & Logging**: Add comprehensive logging and monitoring
-9. **Error Handling**: Don't expose internal errors to clients
-10. **Content Security**: Scan uploaded files for malware if accepting user uploads
+1. **JWT Secret**: Set a strong `JWT_SECRET` environment variable (the app will warn if not set)
+2. **Webhook Raw Body**: Install `@fastify/raw-body` plugin for proper webhook signature verification
+3. **Rate Limiting**: Add rate limiting middleware (e.g., `@fastify/rate-limit`)
+4. **Input Validation**: Add request validation schemas (e.g., `@fastify/schema`)
+5. **CORS Configuration**: Restrict CORS origins to your frontend domains
+6. **Environment Variables**: Never commit `.env` files; use secure secrets management
+7. **Database SSL**: Enable `DB_SSL=true` for production PostgreSQL connections
+8. **Refresh Tokens**: Implement refresh token rotation for better session management
+9. **API Keys Rotation**: Regularly rotate Coinbase API keys and webhook secrets
+10. **Monitoring & Logging**: Add comprehensive logging and monitoring
+11. **Error Handling**: Don't expose internal errors to clients
+12. **Content Security**: Scan uploaded files for malware if accepting user uploads
 
 ## Development Notes
 

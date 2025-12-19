@@ -12,6 +12,11 @@ fastify.register(cors, {
 
 fastify.register(sensible);
 
+// Validate JWT secret
+if (!process.env.JWT_SECRET) {
+  console.warn('WARNING: JWT_SECRET not set. Using insecure default. DO NOT use in production!');
+}
+
 fastify.register(jwt, {
   secret: process.env.JWT_SECRET || 'change-this-secret-in-production'
 });

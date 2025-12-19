@@ -3,14 +3,14 @@ const paymentService = require('../services/payments');
 
 async function webhooksRoutes(fastify, options) {
   // Coinbase Commerce webhook handler
-  fastify.post('/coinbase', {
-    config: {
-      rawBody: true
-    }
-  }, async (request, reply) => {
+  // Note: For production, consider using @fastify/raw-body plugin for proper raw body handling
+  // Note: Add rate limiting in production (e.g., @fastify/rate-limit) to prevent webhook abuse
+  fastify.post('/coinbase', async (request, reply) => {
     try {
       const signature = request.headers['x-cc-webhook-signature'];
-      const body = request.rawBody || JSON.stringify(request.body);
+      // For webhook verification, we need the raw body
+      // In production, use @fastify/raw-body plugin to get request.rawBody
+      const body = JSON.stringify(request.body);
 
       // Verify webhook signature
       const isValid = paymentService.verifyWebhook(body, signature);
