@@ -12,7 +12,7 @@
   "license": "ISC",
   "dependencies": {
     "fastify": "^4.26.0",
-    "@fastify/jwt": "^7.2.4",
+    "@fastify/jwt": "^10.0.0",
     "@fastify/cors": "^8.5.0",
     "@fastify/sensible": "^5.5.0",
     "pg": "^8.11.3",
